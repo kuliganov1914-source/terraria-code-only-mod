@@ -14,8 +14,8 @@ namespace GodslayersLegacy.Content.Items
 
         public override void SetDefaults() {
             Item.DefaultToPlaceableTile(ModContent.TileType<SolariteOre>());
-            Item.width = 12;
-            Item.height = 12;
+            Item.width = 64;
+            Item.height = 64;
             Item.value = 3000;
         }
     }

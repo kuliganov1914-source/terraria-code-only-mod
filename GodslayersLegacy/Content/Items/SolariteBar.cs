@@ -6,8 +6,8 @@ namespace GodslayersLegacy.Content.Items
     public class SolariteBar : ModItem
     {
         public override void SetDefaults() {
-            Item.width = 30;
-            Item.height = 24;
+            Item.width = 64;
+            Item.height = 64;
             Item.value = Terraria.Item.buyPrice(gold: 1);
             Item.rare = ItemRarityID.Blue;
         }

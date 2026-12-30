@@ -7,8 +7,8 @@ namespace GodslayersLegacy.Content.Projectiles
     public class SolarSpear : ModProjectile
     {
         public override void SetDefaults() {
-            Projectile.width = 10;
-            Projectile.height = 10;
+            Projectile.width = 32;
+            Projectile.height = 32;
             Projectile.aiStyle = ProjAIStyleID.Arrow;
             AIType = ProjectileID.Bullet;
             Projectile.hostile = true;

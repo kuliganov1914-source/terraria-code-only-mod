@@ -7,8 +7,8 @@ namespace GodslayersLegacy.Content.Items
     public class AurelionSpark : ModItem
     {
         public override void SetDefaults() {
-            Item.width = 32;
-            Item.height = 32;
+            Item.width = 64;
+            Item.height = 64;
             Item.accessory = true;
             Item.defense = 4;
             Item.value = Terraria.Item.sellPrice(gold: 10);
