@@ -19,7 +19,7 @@ namespace CodeOnlyMod.Content.Items
             player.endurance += 0.1f;
             player.moveSpeed += 0.2f;
             player.maxMinions += 1;
-            player.minionDamage += 0.1f;
+            player.GetDamage(DamageClass.Summon) += 0.1f;
         }
     }
 }
