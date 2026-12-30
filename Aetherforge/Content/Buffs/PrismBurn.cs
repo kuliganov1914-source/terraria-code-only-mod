@@ -9,7 +9,6 @@ namespace Aetherforge.Content.Buffs
         public override void SetStaticDefaults() {
             Main.debuff[Type] = true;
             Main.pvpBuff[Type] = true;
-            BuffID.Sets.LongTimeSupported[Type] = true;
         }
 
         public override void Update(NPC npc, ref int buffIndex) {

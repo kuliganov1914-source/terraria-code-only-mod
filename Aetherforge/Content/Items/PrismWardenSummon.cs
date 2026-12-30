@@ -29,7 +29,7 @@ namespace Aetherforge.Content.Items
         public override void AddRecipes() {
             CreateRecipe()
                 .AddIngredient(ItemID.LihzahrdPowerCell)
-                .AddIngredient(ItemID.SoulofPrism)
+                .AddIngredient(ItemID.SoulofFright)
                 .AddTile(TileID.LihzahrdAltar)
                 .Register();
         }
