@@ -1,0 +1,40 @@
+Mods: {
+    GodslayersLegacy: {
+        Items: {
+            SolariteOreItem: {
+                DisplayName: Руда Солярит
+            }
+            SolariteBar: {
+                DisplayName: Слиток Солярит
+            }
+            AurelionRelic: {
+                DisplayName: Реликвия Аурелиона
+                Tooltip: Подношение для Небесного Алтаря
+            }
+            AurelionSpark: {
+                DisplayName: Искра Аурелиона
+                Tooltip: Нажми R для рывка с кратковременной неуязвимостью
+            }
+            SkyAltarItem: {
+                DisplayName: Небесный Алтарь
+            }
+        }
+        Tiles: {
+            SkyMarble.DisplayName: Небесный Мрамор
+            SolariteOre.DisplayName: Руда Солярит
+            SkyAltar: {
+                DisplayName: Небесный Алтарь
+                AltarMissingRelic: Нужна реликвия Аурелиона
+            }
+        }
+        NPCs: {
+            Aurelion.DisplayName: Аурелион, Вестник Первого Лучя
+        }
+        Projectiles: {
+            SolarSpear.DisplayName: Солнечное Копьё
+        }
+        Keybinds: {
+            ActivateSpark.DisplayName: Искра Аурелиона
+        }
+    }
+}

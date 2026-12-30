@@ -1,1 +1,0 @@
-Original tModLoader boss mod with custom pixel-art sprites, animations, a minion, debuffs and armor.

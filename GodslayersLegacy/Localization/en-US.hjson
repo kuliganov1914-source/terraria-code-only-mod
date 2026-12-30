@@ -1,0 +1,40 @@
+Mods: {
+    GodslayersLegacy: {
+        Items: {
+            SolariteOreItem: {
+                DisplayName: Solarite Ore
+            }
+            SolariteBar: {
+                DisplayName: Solarite Bar
+            }
+            AurelionRelic: {
+                DisplayName: Aurelion Relic
+                Tooltip: Offering for the Sky Altar
+            }
+            AurelionSpark: {
+                DisplayName: Aurelion's Spark
+                Tooltip: Press R to dash with brief invulnerability
+            }
+            SkyAltarItem: {
+                DisplayName: Sky Altar
+            }
+        }
+        Tiles: {
+            SkyMarble.DisplayName: Sky Marble
+            SolariteOre.DisplayName: Solarite Ore
+            SkyAltar: {
+                DisplayName: Sky Altar
+                AltarMissingRelic: Requires Aurelion Relic
+            }
+        }
+        NPCs: {
+            Aurelion.DisplayName: Aurelion, Herald of the First Ray
+        }
+        Projectiles: {
+            SolarSpear.DisplayName: Solar Spear
+        }
+        Keybinds: {
+            ActivateSpark.DisplayName: Aurelion Spark
+        }
+    }
+}
