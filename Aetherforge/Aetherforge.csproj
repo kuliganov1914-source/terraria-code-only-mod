@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <Import Project="..\tModLoader.targets" />
   <PropertyGroup>
-    <AssemblyName>CodeOnlyMod</AssemblyName>
+    <AssemblyName>Aetherforge</AssemblyName>
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
 </Project>
