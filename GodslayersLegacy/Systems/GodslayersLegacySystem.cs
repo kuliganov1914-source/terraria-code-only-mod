@@ -11,6 +11,7 @@ namespace GodslayersLegacy.Systems
         }
 
         public override void Unload() {
+            SolarRender.Unload();
             SparkKey = null;
         }
     }

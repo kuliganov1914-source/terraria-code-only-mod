@@ -7,7 +7,8 @@ Full-game Terraria mod following the user-provided **GODSLAYERS LEGACY** GDD.
 - `SkyHighlandsBiome` and `SkyMarble` tile.
 - `SolariteOre` tile, `SolariteOreItem`, `SolariteBar` and world generation.
 - `SkyAltar` with `AurelionRelic` offering and RightClick boss summon.
-- `Aurelion` boss with a vertical four-frame sprite sheet, radial attacks, aimed fans and falling stars.
+- `Aurelion` boss with a vertical four-frame pixel-art sprite sheet, radial attacks, aimed fans and falling stars.
+- Layered feather details, animated astrolabe runes, additive GPU ribbons, projectile afterimages and impact particles.
 - `AurelionSpark` accessory with an `R` keybind dash and brief invulnerability.
 - English and Russian localization.
 
