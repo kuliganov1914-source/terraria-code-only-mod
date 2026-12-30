@@ -18,8 +18,8 @@ namespace GodslayersLegacy.Content.NPCs
         }
 
         public override void SetDefaults() {
-            NPC.width = 64;
-            NPC.height = 80;
+            NPC.width = 80;
+            NPC.height = 96;
             NPC.damage = 90;
             NPC.defense = 20;
             NPC.lifeMax = 6000;
