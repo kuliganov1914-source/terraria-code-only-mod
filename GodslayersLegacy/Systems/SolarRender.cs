@@ -16,8 +16,8 @@ namespace GodslayersLegacy.Systems
             ribbonEffect = null;
         }
 
-        internal static void Line(SpriteBatch spriteBatch, Vector2 start, Vector2 end, float width, Color color) {
-            Vector2 delta = end - start;
+        internal static void Line(SpriteBatch spriteBatch, Vector2 worldStart, Vector2 worldEnd, float width, Color color) {
+            Vector2 delta = worldEnd - worldStart;
             float length = delta.Length();
             if (length < 0.01f) {
                 return;
@@ -25,7 +25,7 @@ namespace GodslayersLegacy.Systems
 
             spriteBatch.Draw(
                 TextureAssets.MagicPixel.Value,
-                start,
+                worldStart - Main.screenPosition,
                 null,
                 color,
                 delta.ToRotation(),
@@ -35,10 +35,10 @@ namespace GodslayersLegacy.Systems
                 0f);
         }
 
-        internal static void GlowLine(SpriteBatch spriteBatch, Vector2 start, Vector2 end, float width, Color color) {
-            Line(spriteBatch, start, end, width * 3f, color * 0.12f);
-            Line(spriteBatch, start, end, width * 1.8f, color * 0.28f);
-            Line(spriteBatch, start, end, width, color);
+        internal static void GlowLine(SpriteBatch spriteBatch, Vector2 worldStart, Vector2 worldEnd, float width, Color color) {
+            Line(spriteBatch, worldStart, worldEnd, width * 2.5f, color * 0.10f);
+            Line(spriteBatch, worldStart, worldEnd, width * 1.5f, color * 0.22f);
+            Line(spriteBatch, worldStart, worldEnd, width, color);
         }
 
         internal static void Ribbon(IList<Vector2> worldPoints, float width, Color color) {
@@ -46,21 +46,31 @@ namespace GodslayersLegacy.Systems
                 return;
             }
 
-            VertexPositionColor[] vertices = new VertexPositionColor[worldPoints.Count * 2];
+            VertexPositionColorTexture[] vertices = new VertexPositionColorTexture[worldPoints.Count * 2];
             for (int i = 0; i < worldPoints.Count; i++) {
                 Vector2 previous = worldPoints[Math.Max(0, i - 1)];
                 Vector2 next = worldPoints[Math.Min(worldPoints.Count - 1, i + 1)];
                 Vector2 direction = (next - previous).SafeNormalize(Vector2.UnitX);
                 Vector2 normal = direction.RotatedBy(MathHelper.PiOver2);
                 float t = i / (float)(worldPoints.Count - 1);
-                float taper = MathHelper.Lerp(0.12f, 1f, t);
-                Color vertexColor = color * MathHelper.Lerp(0.12f, 1f, t);
-                Vector2 screen = worldPoints[i] - Main.screenPosition;
-                vertices[i * 2] = new VertexPositionColor(new Vector3(screen + normal * width * taper, 0f), vertexColor);
-                vertices[i * 2 + 1] = new VertexPositionColor(new Vector3(screen - normal * width * taper, 0f), vertexColor);
+                float time = Main.GameUpdateCount * 0.12f;
+                float wave = 0.72f + 0.28f * (float)Math.Sin(t * 21f + (worldPoints[i].X + worldPoints[i].Y) * 0.035f + time + width);
+                float taper = MathHelper.Lerp(0.08f, 1f, t) * wave;
+                float light = 0.5f + 0.5f * (float)Math.Sin(t * 17f - time * 1.7f + width * 0.5f);
+                Color vertexColor = Color.Lerp(color, Color.White, light * 0.22f) * MathHelper.Lerp(0.08f, 1f, t);
+                float ripple = (float)Math.Sin(t * 25f + time * 1.3f + width) * width * 0.18f;
+                Vector2 screen = worldPoints[i] - Main.screenPosition + normal * ripple;
+                vertices[i * 2] = new VertexPositionColorTexture(
+                    new Vector3(screen + normal * width * taper, 0f),
+                    vertexColor,
+                    new Vector2(t, 0f));
+                vertices[i * 2 + 1] = new VertexPositionColorTexture(
+                    new Vector3(screen - normal * width * taper, 0f),
+                    vertexColor,
+                    new Vector2(t, 1f));
             }
 
-            GraphicsDevice device = Main.instance.GraphicsDevice;
+            GraphicsDevice device = Main.graphics.GraphicsDevice;
             bool primitiveBatchStarted = false;
             Main.spriteBatch.End();
             try {
@@ -69,6 +79,7 @@ namespace GodslayersLegacy.Systems
                         VertexColorEnabled = true,
                         TextureEnabled = false,
                         LightingEnabled = false,
+                        Texture = TextureAssets.MagicPixel.Value,
                         Projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, -1, 1)
                     };
                 }
@@ -95,6 +106,9 @@ namespace GodslayersLegacy.Systems
                     Main.spriteBatch.End();
                 }
 
+                device.BlendState = BlendState.AlphaBlend;
+                device.DepthStencilState = DepthStencilState.None;
+                device.RasterizerState = Main.Rasterizer;
                 Main.spriteBatch.Begin(
                     SpriteSortMode.Deferred,
                     BlendState.AlphaBlend,

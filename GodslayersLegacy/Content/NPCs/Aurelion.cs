@@ -49,17 +49,17 @@ namespace GodslayersLegacy.Content.NPCs
 
         public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) {
             float time = NPC.ai[0] * 0.025f;
-            Vector2 center = NPC.Center - screenPos;
+            Vector2 center = NPC.Center - screenPos + Main.screenPosition;
             for (int ring = 0; ring < 2; ring++) {
                 float radius = 72f + ring * 13f;
                 float direction = ring == 0 ? 1f : -1f;
-                for (int i = 0; i < 24; i += 2) {
-                    float a0 = time * direction + MathHelper.TwoPi * i / 24f;
-                    float a1 = a0 + 0.12f;
+                for (int i = 0; i < 16; i += 2) {
+                    float a0 = time * direction + MathHelper.TwoPi * i / 16f;
+                    float a1 = a0 + 0.09f;
                     Vector2 p0 = center + new Vector2((float)Math.Cos(a0) * radius, (float)Math.Sin(a0) * radius * 0.72f);
                     Vector2 p1 = center + new Vector2((float)Math.Cos(a1) * radius, (float)Math.Sin(a1) * radius * 0.72f);
-                    Color color = ring == 0 ? new Color(255, 214, 105, 150) : new Color(80, 230, 220, 130);
-                    SolarRender.GlowLine(spriteBatch, p0, p1, ring == 0 ? 1.5f : 1f, color);
+                    Color color = ring == 0 ? new Color(255, 214, 105, 80) : new Color(80, 230, 220, 70);
+                    SolarRender.GlowLine(spriteBatch, p0, p1, ring == 0 ? 1f : 0.75f, color);
                 }
             }
         }
