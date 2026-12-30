@@ -12,8 +12,18 @@ namespace GodslayersLegacy.Systems
         private static BasicEffect ribbonEffect;
 
         internal static void Unload() {
-            ribbonEffect?.Dispose();
+            BasicEffect effect = ribbonEffect;
             ribbonEffect = null;
+            if (effect == null) {
+                return;
+            }
+
+            if (Program.IsMainThread) {
+                effect.Dispose();
+            }
+            else {
+                Main.QueueMainThreadAction(() => effect.Dispose());
+            }
         }
 
         internal static void Line(SpriteBatch spriteBatch, Vector2 worldStart, Vector2 worldEnd, float width, Color color) {
