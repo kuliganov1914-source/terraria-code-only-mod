@@ -1,0 +1,8 @@
+author = CodeOnlyMod contributors
+displayName = Code Only Mod
+homepage = https://github.com/kuliganov1914-source/terraria-code-only-mod
+hideCode = false
+hideResources = false
+includeSource = true
+buildIgnore = *.csproj, *.user, obj\*, bin\*, .vs\*
+version = 1.0.0.0

@@ -1,0 +1,30 @@
+Mods: {
+    CodeOnlyMod: {
+        Items: {
+            CodeSummonItem: {
+                DisplayName: Null Core
+                Tooltip: Summons The Null Compiler
+            }
+            CodeSword: {
+                DisplayName: Single File Sword
+                Tooltip: Cuts through every dependency
+            }
+            CodeStaff: {
+                DisplayName: Stack Overflow Staff
+                Tooltip: Releases unhandled magic
+            }
+            CodeCharm: {
+                DisplayName: Monochrome Charm
+                Tooltip: Increases endurance, movement speed and minion power
+            }
+        }
+        NPCs: {
+            CodeOnlyBoss: {
+                DisplayName: The Null Compiler
+            }
+        }
+        Projectiles: {
+            NullBolt.DisplayName: Null Bolt
+        }
+    }
+}

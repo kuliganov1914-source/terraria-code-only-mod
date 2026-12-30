@@ -1,0 +1,30 @@
+Mods: {
+    CodeOnlyMod: {
+        Items: {
+            CodeSummonItem: {
+                DisplayName: Ядро Null
+                Tooltip: Вызывает Null Compiler
+            }
+            CodeSword: {
+                DisplayName: Меч одного файла
+                Tooltip: Разрубает все зависимости
+            }
+            CodeStaff: {
+                DisplayName: Посох переполнения стека
+                Tooltip: Выпускает необработанную магию
+            }
+            CodeCharm: {
+                DisplayName: Монохромный амулет
+                Tooltip: Увеличивает выносливость, скорость движения и силу минионов
+            }
+        }
+        NPCs: {
+            CodeOnlyBoss: {
+                DisplayName: Null Compiler
+            }
+        }
+        Projectiles: {
+            NullBolt.DisplayName: Null-пуля
+        }
+    }
+}

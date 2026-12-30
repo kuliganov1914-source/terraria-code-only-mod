@@ -1,0 +1,1 @@
+Original tModLoader 1.4.4 boss mod with no custom PNG assets. All visuals reference vanilla Terraria textures.
