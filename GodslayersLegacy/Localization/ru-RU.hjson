@@ -7,6 +7,58 @@ Mods: {
             SolariteBar: {
                 DisplayName: Слиток Солярит
             }
+            AquamariniteOreItem: {
+                DisplayName: Руда Аквамаринит
+            }
+            AquamariniteBar: {
+                DisplayName: Слиток Аквамаринит
+            }
+            PyroclastOreItem: {
+                DisplayName: Руда Пирокласт
+            }
+            PyroclastBar: {
+                DisplayName: Слиток Пирокласт
+            }
+            ForgeStoneItem: {
+                DisplayName: Кованая порода
+            }
+            SolariteBow: {
+                DisplayName: Соляритовый лук
+                Tooltip: Точное пре-хардмодное оружие с высоким шансом крита
+            }
+            AquaBlade: {
+                DisplayName: Аквамаринитовый клинок
+                Tooltip: Сбалансированный меч с сильным отбрасыванием
+            }
+            PyroWand: {
+                DisplayName: Пирокластовый жезл
+                Tooltip: Метает горящие снаряды и тратит ману
+            }
+            SolariteCharm: {
+                DisplayName: Амулет Солярит
+                Tooltip: Даёт бафф Ярость Солярит пока экипирован
+            }
+            AquamariniteAnklet: {
+                DisplayName: Браслет Аквамаринит
+                Tooltip: Даёт бафф Поток Аквамаринит пока экипирован
+            }
+            PyroclastEmblem: {
+                DisplayName: Эмблема Пирокласт
+                Tooltip: Даёт бафф Пирокластовое пламя пока экипирован
+            }
+            SolariteHelmet: {
+                DisplayName: Шлем Солярит
+                Tooltip: Увеличивает шанс критического удара
+                SetBonus: Стихийный щит: увеличение урона и снижение получаемого урона
+            }
+            SolariteBreastplate: {
+                DisplayName: Нагрудник Солярит
+                Tooltip: Увеличивает максимум маны
+            }
+            SolariteLeggings: {
+                DisplayName: Поножи Солярит
+                Tooltip: Увеличивает скорость передвижения
+            }
             AurelionRelic: {
                 DisplayName: Реликвия Аурелиона
                 Tooltip: Подношение для Небесного Алтаря
@@ -22,6 +74,9 @@ Mods: {
         Tiles: {
             SkyMarble.DisplayName: Небесный Мрамор
             SolariteOre.DisplayName: Руда Солярит
+            AquamariniteOre.DisplayName: Руда Аквамаринит
+            PyroclastOre.DisplayName: Руда Пирокласт
+            ForgeStone.DisplayName: Кованая порода
             SkyAltar: {
                 DisplayName: Небесный Алтарь
                 AltarMissingRelic: Нужна реликвия Аурелиона
@@ -29,9 +84,35 @@ Mods: {
         }
         NPCs: {
             Aurelion.DisplayName: Аурелион, Вестник Первого Лучя
+            SkyWisp.DisplayName: Небесная искра
+            ReefCrab.DisplayName: Рифовый краб
+            ForgeHound.DisplayName: Кузнечная гончая
         }
         Projectiles: {
             SolarSpear.DisplayName: Солнечное Копьё
+            PyroBolt.DisplayName: Пирокластовый снаряд
+        }
+        Buffs: {
+            SolariteFury: {
+                DisplayName: Ярость Солярит
+                Description: Увеличение урона
+            }
+            AquamariniteFlow: {
+                DisplayName: Поток Аквамаринит
+                Description: Увеличение скорости передвижения
+            }
+            PyroclastHeat: {
+                DisplayName: Пирокластовое пламя
+                Description: Увеличение шанса критического удара
+            }
+            SolariteSetBonus: {
+                DisplayName: Стихийный щит
+                Description: Увеличение урона и снижение получаемого урона
+            }
+        }
+        Biomes: {
+            SkyHighlandsBiome.DisplayName: Небесное Нагорье
+            TitanForgeBiome.DisplayName: Багряная Кузня
         }
         Keybinds: {
             ActivateSpark.DisplayName: Искра Аурелиона

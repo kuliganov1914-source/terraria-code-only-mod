@@ -7,6 +7,58 @@ Mods: {
             SolariteBar: {
                 DisplayName: Solarite Bar
             }
+            AquamariniteOreItem: {
+                DisplayName: Aquamarinite Ore
+            }
+            AquamariniteBar: {
+                DisplayName: Aquamarinite Bar
+            }
+            PyroclastOreItem: {
+                DisplayName: Pyroclast Ore
+            }
+            PyroclastBar: {
+                DisplayName: Pyroclast Bar
+            }
+            ForgeStoneItem: {
+                DisplayName: Forge Stone
+            }
+            SolariteBow: {
+                DisplayName: Solarite Bow
+                Tooltip: A precise pre-Hardmode ranged weapon with high critical chance
+            }
+            AquaBlade: {
+                DisplayName: AquaBlade
+                Tooltip: A balanced melee blade with strong knockback
+            }
+            PyroWand: {
+                DisplayName: PyroWand
+                Tooltip: Hurls burning bolts that consume mana
+            }
+            SolariteCharm: {
+                DisplayName: Solarite Charm
+                Tooltip: Grants Solarite Fury while equipped
+            }
+            AquamariniteAnklet: {
+                DisplayName: Aquamarinite Anklet
+                Tooltip: Grants Aquamarinite Flow while equipped
+            }
+            PyroclastEmblem: {
+                DisplayName: Pyroclast Emblem
+                Tooltip: Grants Pyroclast Heat while equipped
+            }
+            SolariteHelmet: {
+                DisplayName: Solarite Helmet
+                Tooltip: Increases critical chance
+                SetBonus: Elemental Aegis: increased damage and damage reduction
+            }
+            SolariteBreastplate: {
+                DisplayName: Solarite Breastplate
+                Tooltip: Increases maximum mana
+            }
+            SolariteLeggings: {
+                DisplayName: Solarite Leggings
+                Tooltip: Increases movement speed
+            }
             AurelionRelic: {
                 DisplayName: Aurelion Relic
                 Tooltip: Offering for the Sky Altar
@@ -22,6 +74,9 @@ Mods: {
         Tiles: {
             SkyMarble.DisplayName: Sky Marble
             SolariteOre.DisplayName: Solarite Ore
+            AquamariniteOre.DisplayName: Aquamarinite Ore
+            PyroclastOre.DisplayName: Pyroclast Ore
+            ForgeStone.DisplayName: Forge Stone
             SkyAltar: {
                 DisplayName: Sky Altar
                 AltarMissingRelic: Requires Aurelion Relic
@@ -29,9 +84,35 @@ Mods: {
         }
         NPCs: {
             Aurelion.DisplayName: Aurelion, Herald of the First Ray
+            SkyWisp.DisplayName: Sky Wisp
+            ReefCrab.DisplayName: Reef Crab
+            ForgeHound.DisplayName: Forge Hound
         }
         Projectiles: {
             SolarSpear.DisplayName: Solar Spear
+            PyroBolt.DisplayName: Pyro Bolt
+        }
+        Buffs: {
+            SolariteFury: {
+                DisplayName: Solarite Fury
+                Description: Increased damage
+            }
+            AquamariniteFlow: {
+                DisplayName: Aquamarinite Flow
+                Description: Increased movement speed
+            }
+            PyroclastHeat: {
+                DisplayName: Pyroclast Heat
+                Description: Increased critical chance
+            }
+            SolariteSetBonus: {
+                DisplayName: Elemental Aegis
+                Description: Increased damage and damage reduction
+            }
+        }
+        Biomes: {
+            SkyHighlandsBiome.DisplayName: Sky Highlands
+            TitanForgeBiome.DisplayName: Titan Forge
         }
         Keybinds: {
             ActivateSpark.DisplayName: Aurelion Spark
