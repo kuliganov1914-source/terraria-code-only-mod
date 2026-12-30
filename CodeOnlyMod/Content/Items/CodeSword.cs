@@ -12,7 +12,7 @@ namespace CodeOnlyMod.Content.Items
             Item.damage = 220;
             Item.crit = 12;
             Item.knockBack = 8f;
-            Item.value = Item.sellPrice(gold: 15);
+            Item.value = Terraria.Item.sellPrice(gold: 15);
             Item.rare = ItemRarityID.Purple;
         }
     }
