@@ -8,6 +8,8 @@ namespace GodslayersLegacy.Systems
     internal static class PixelArtRuntime
     {
         public const int AurelionFrameSize = 192;
+        public const int AurelionStates = 5;
+        public const int AurelionFramesPerState = 4;
 
         private static readonly Color Outline = new Color(12, 16, 35);
         private static readonly Color Navy = new Color(20, 35, 70);
@@ -91,31 +93,35 @@ namespace GodslayersLegacy.Systems
         }
 
         private static Texture2D CreateAurelion() {
-            PixelCanvas[] frames = new PixelCanvas[4];
-            for (int i = 0; i < frames.Length; i++) {
-                frames[i] = DrawAurelion(i).Upscale(3);
+            PixelCanvas[] frames = new PixelCanvas[AurelionStates * AurelionFramesPerState];
+            for (int state = 0; state < AurelionStates; state++) {
+                for (int animation = 0; animation < AurelionFramesPerState; animation++) {
+                    frames[state * AurelionFramesPerState + animation] = DrawAurelion(state, animation).Upscale(3);
+                }
             }
 
             return MakeSheet(frames);
         }
 
-        private static PixelCanvas DrawAurelion(int frame) {
+        private static PixelCanvas DrawAurelion(int state, int animation) {
             PixelCanvas canvas = new PixelCanvas(64, 64);
-            Random random = new Random(7300 + frame * 97);
-            int flap = new[] { 0, 1, 0, -1 }[frame];
+            Random random = new Random(7300 + state * 997 + animation * 97);
+            int flap = new[] { 0, 1, 0, -1 }[animation];
+            float spread = state == 1 ? 0.62f : state >= 2 ? 1.12f : 1f;
+            float widthScale = state == 1 ? 0.75f : 1f;
 
             for (int sideIndex = 0; sideIndex < 2; sideIndex++) {
                 int side = sideIndex == 0 ? -1 : 1;
-                float centerX = 32 + side * 12;
-                canvas.Ellipse(centerX, 28, 13, 10, Outline, random, 0.14f);
-                canvas.Ellipse(centerX, 28, 10, 7, Navy, random, 0.12f);
-                canvas.Feather(new Vector2(32 + side * 3, 24), new Vector2(32 + side * 25, 3 + flap * 2), 13,
+                float centerX = 32 + side * 12 * spread;
+                canvas.Ellipse(centerX, 28, 13 * spread, 10, Outline, random, 0.14f);
+                canvas.Ellipse(centerX, 28, 10 * spread, 7, Navy, random, 0.12f);
+                canvas.Feather(new Vector2(32 + side * 3, 24), new Vector2(32 + side * 25 * spread, 3 + flap * 2 + (state == 1 ? 12 : 0)), 13 * widthScale,
                     Outline, GoldDark, Gold, Yellow, random, -side * 4f);
-                canvas.Feather(new Vector2(32 + side * 4, 28), new Vector2(32 + side * 30, 16 + flap * 3), 15,
+                canvas.Feather(new Vector2(32 + side * 4, 28), new Vector2(32 + side * 30 * spread, 16 + flap * 3 + (state == 1 ? 10 : 0)), 15 * widthScale,
                     Outline, Navy, Gold, Yellow, random, -side * 3f);
-                canvas.Feather(new Vector2(32 + side * 4, 32), new Vector2(32 + side * 27, 35 - flap * 2), 14,
+                canvas.Feather(new Vector2(32 + side * 4, 32), new Vector2(32 + side * 27 * spread, 35 - flap * 2), 14 * widthScale,
                     Outline, GoldDark, Gold, White, random, side * 2f);
-                canvas.Feather(new Vector2(32 + side * 3, 36), new Vector2(32 + side * 20, 51), 11,
+                canvas.Feather(new Vector2(32 + side * 3, 36), new Vector2(32 + side * 20 * spread, 51), 11 * widthScale,
                     Outline, Navy, GoldDark, Gold, random, side * 2f);
             }
 
@@ -152,10 +158,11 @@ namespace GodslayersLegacy.Systems
                     Outline, GoldDark, Gold, Yellow, random, side * 1.5f);
             }
 
-            canvas.Ellipse(32, 27, 7, 9, Outline, random, 0.08f);
-            canvas.Ellipse(32, 27, 5, 7, GoldDark, random, 0.06f);
-            canvas.Ellipse(32, 27, 3, 5, Cyan, random, 0.04f);
-            canvas.Ellipse(32, 26, 2, 3, White);
+            float coreScale = state >= 2 ? 1.25f : 1f;
+            canvas.Ellipse(32, 27, 7 * coreScale, 9 * coreScale, Outline, random, 0.08f);
+            canvas.Ellipse(32, 27, 5 * coreScale, 7 * coreScale, GoldDark, random, 0.06f);
+            canvas.Ellipse(32, 27, 3 * coreScale, 5 * coreScale, Cyan, random, 0.04f);
+            canvas.Ellipse(32, 26, 2 * coreScale, 3 * coreScale, White);
             int[] coreX = { 27, 37, 26, 38, 29, 35 };
             int[] coreY = { 23, 23, 29, 29, 34, 34 };
             for (int i = 0; i < coreX.Length; i++) {
@@ -176,7 +183,7 @@ namespace GodslayersLegacy.Systems
                 canvas.Put(crownX[i], crownY[i] - 1, Yellow);
             }
 
-            float ringOffset = frame * 0.22f;
+            float ringOffset = animation * 0.22f + state * 0.15f;
             for (int i = 0; i < 18; i++) {
                 float angle = i * MathHelper.TwoPi / 18 + ringOffset;
                 float radius = 21 + i % 3;
@@ -205,7 +212,14 @@ namespace GodslayersLegacy.Systems
             int[] sparkX = { 16, 48, 12, 52, 18, 46, 23, 42 };
             int[] sparkY = { 9, 8, 19, 18, 54, 55, 4, 3 };
             for (int i = 0; i < sparkX.Length; i++) {
-                canvas.Put(sparkX[i], sparkY[i], (sparkX[i] + sparkY[i] + frame) % 3 == 0 ? Cyan : White);
+                canvas.Put(sparkX[i], sparkY[i], (sparkX[i] + sparkY[i] + animation) % 3 == 0 ? Cyan : White);
+            }
+
+            if (state == 1) {
+                for (int i = 0; i < 6; i++) {
+                    canvas.Put(3 + i * 3, 18 + i * 5, i % 2 == 0 ? Gold : Cyan);
+                    canvas.Put(60 - i * 3, 18 + i * 5, i % 2 == 0 ? Yellow : Violet);
+                }
             }
 
             return canvas;

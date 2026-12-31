@@ -7,7 +7,7 @@ Full-game Terraria mod following the user-provided **GODSLAYERS LEGACY** GDD.
 - `SkyHighlandsBiome` and `SkyMarble` tile.
 - `SolariteOre` tile, `SolariteOreItem`, `SolariteBar` and world generation.
 - `SkyAltar` with `AurelionRelic` offering and RightClick boss summon.
-- `Aurelion` boss with runtime-generated four-frame pixel art, radial attacks, aimed fans and falling stars.
+- `Aurelion` boss with runtime-generated state-based pixel art: idle, dash, fan, radial and meteor poses, plus three HP phases.
 - Pre-Hardmode foundation: Aquamarinite and Pyroclast ores/bars, ForgeStone, TitanForge biome and world generation.
 - Sky Wisp, Reef Crab and Forge Hound enemies with vertical two-frame sprites, drops and natural spawn conditions.
 - Solarite Bow, AquaBlade and PyroWand weapons with recipes and runtime-generated PyroBolt and SolarSpear textures.
