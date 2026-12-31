@@ -1,3 +1,4 @@
+using GodslayersLegacy.Systems;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -7,6 +8,8 @@ namespace GodslayersLegacy.Content.Projectiles
 {
     public class PyroBolt : ModProjectile
     {
+        public override string Texture => $"Terraria/Images/Projectile_{ProjectileID.WoodenArrowFriendly}";
+
         public override void SetStaticDefaults() {
             Main.projFrames[Type] = 4;
         }
@@ -39,7 +42,7 @@ namespace GodslayersLegacy.Content.Projectiles
         }
 
         public override bool PreDraw(ref Color lightColor) {
-            return PixelProjectileRenderer.Draw(this, Color.White);
+            return PixelProjectileRenderer.Draw(this, PixelArtRuntime.PyroBolt, Color.White);
         }
 
         public override void OnKill(int timeLeft) {

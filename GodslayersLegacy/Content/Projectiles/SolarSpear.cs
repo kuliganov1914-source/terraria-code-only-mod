@@ -1,3 +1,4 @@
+using GodslayersLegacy.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -8,6 +9,8 @@ namespace GodslayersLegacy.Content.Projectiles
 {
     public class SolarSpear : ModProjectile
     {
+        public override string Texture => $"Terraria/Images/Projectile_{ProjectileID.WoodenArrowFriendly}";
+
         public override void SetStaticDefaults() {
             Main.projFrames[Type] = 4;
         }
@@ -48,10 +51,21 @@ namespace GodslayersLegacy.Content.Projectiles
         }
 
         public override bool PreDraw(ref Color lightColor) {
-            return PixelProjectileRenderer.Draw(this, Color.White);
+            return PixelProjectileRenderer.Draw(this, PixelArtRuntime.SolarSpear, Color.White);
         }
 
         public override void OnKill(int timeLeft) {
+            if (Main.netMode != NetmodeID.MultiplayerClient && (Projectile.localAI[0] == 2f || Projectile.identity % 3 == 0)) {
+                Projectile.NewProjectile(
+                    Projectile.GetSource_FromThis(),
+                    Projectile.Center,
+                    Vector2.Zero,
+                    ModContent.ProjectileType<SolarExplosion>(),
+                    0,
+                    0f,
+                    Main.myPlayer);
+            }
+
             for (int i = 0; i < 8; i++) {
                 Dust dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Silver);
                 dust.noGravity = true;
