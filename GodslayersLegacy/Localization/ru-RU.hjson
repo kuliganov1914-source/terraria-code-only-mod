@@ -1,0 +1,350 @@
+Mods: {
+	GodslayersLegacy: {
+		Items: {
+			SolariteOreItem: {
+				DisplayName: Руда Солярит
+				Tooltip: Небесная руда из Парящего Нагорья
+			}
+
+			AquamariniteOreItem: {
+				DisplayName: Руда Аквамаринит
+				Tooltip: Приливная руда с океанских глубин
+			}
+
+			PyroclastOreItem: {
+				DisplayName: Руда Пирокласт
+				Tooltip: Вулканическая руда из Кузницы Титана
+			}
+
+			SolariteBar: {
+				DisplayName: Слиток Солярит
+				Tooltip: Переплавленный небесный металл
+			}
+
+			AquamariniteBar: {
+				DisplayName: Слиток Аквамаринит
+				Tooltip: Переплавленный приливной металл
+			}
+
+			PyroclastBar: {
+				DisplayName: Слиток Пирокласт
+				Tooltip: Переплавленный вулканический металл
+			}
+
+			AquaBlade: {
+				DisplayName: Аква-Клинок
+				Tooltip: Приливной замах со спрайтовым шлейфом
+			}
+
+			PyroWand: {
+				DisplayName: Пирокластовый Посох
+				Tooltip: Метает горящий луч и тратит ману
+			}
+
+			SolariteBow: {
+				DisplayName: Соляритовый Лук
+				Tooltip: Стреляет уникальными солнечными стрелами
+			}
+
+			SolariteGun: {
+				DisplayName: Соляритовая Пушка
+				Tooltip: Стреляет пробивающими солнечными пулями
+			}
+
+			ThornWhip: {
+				DisplayName: Терновый Хлыст
+				Tooltip: Хлыст призывателя, накладывающий Отравление
+			}
+
+			CycloneStaff: {
+				DisplayName: Посох Циклона
+				Tooltip: Призывает штормового миньона на один слот
+			}
+
+			SolarEdge: {
+				DisplayName: Солнечный Клинок
+				Tooltip: Улучшенный приливной замах
+			}
+
+			VerdantRod: {
+				DisplayName: Изумрудный Скипетр
+				Tooltip: Улучшенный магический луч
+			}
+
+			TidalLongbow: {
+				DisplayName: Приливной Длинный Лук
+				Tooltip: Улучшенные солнечные стрелы
+			}
+
+			StormScepter: {
+				DisplayName: Штормовой Скипетр
+				Tooltip: Улучшенный посох штормового миньона
+			}
+
+			AurelionSummon: {
+				DisplayName: Реликвия вызова Аурелиона
+				Tooltip: Вызывает Аурелиона при использовании
+			}
+
+			SylvanaSummon: {
+				DisplayName: Реликвия вызова Сильваны
+				Tooltip: Вызывает Сильвану при использовании
+			}
+
+			ThalassaSummon: {
+				DisplayName: Реликвия вызова Таллассы
+				Tooltip: Вызывает Таллассу при использовании
+			}
+
+			GephestSummon: {
+				DisplayName: Реликвия вызова Гефеста
+				Tooltip: Вызывает Гефеста при использовании
+			}
+
+			EolSummon: {
+				DisplayName: Реликвия вызова Эола
+				Tooltip: Вызывает Эола при использовании
+			}
+
+			AurelionAltarItem: {
+				DisplayName: Алтарь Аурелиона
+				Tooltip: Поставьте и нажмите ПКМ для вызова Аурелиона
+			}
+
+			SylvanaAltarItem: {
+				DisplayName: Алтарь Сильваны
+				Tooltip: Поставьте и нажмите ПКМ для вызова Сильваны
+			}
+
+			ThalassaAltarItem: {
+				DisplayName: Алтарь Таллассы
+				Tooltip: Поставьте и нажмите ПКМ для вызова Таллассы
+			}
+
+			GephestAltarItem: {
+				DisplayName: Алтарь Гефеста
+				Tooltip: Поставьте и нажмите ПКМ для вызова Гефеста
+			}
+
+			EolAltarItem: {
+				DisplayName: Алтарь Эола
+				Tooltip: Поставьте и нажмите ПКМ для вызова Эола
+			}
+
+			AurelionEssence: {
+				DisplayName: Эссенция Аурелиона
+				Tooltip: Доказательство победы первого босса
+			}
+
+			SylvanaEssence: {
+				DisplayName: Эссенция Сильваны
+				Tooltip: Доказательство победы хранительницы корней
+			}
+
+			ThalassaEssence: {
+				DisplayName: Эссенция Таллассы
+				Tooltip: Доказательство победы приливной владычицы
+			}
+
+			GephestEssence: {
+				DisplayName: Эссенция Гефеста
+				Tooltip: Доказательство победы кузнечного титана
+			}
+
+			EolEssence: {
+				DisplayName: Эссенция Эола
+				Tooltip: Доказательство победы повелителя бурь
+			}
+
+			AurelionSpark: {
+				DisplayName: Искра Аурелиона
+				Tooltip: Нажмите P для рывка и неуязвимости
+			}
+
+			SylvanaSpark: {
+				DisplayName: Искра Сильваны
+				Tooltip: Нажмите P для исцеления и шипов
+			}
+
+			ThalassaSpark: {
+				DisplayName: Искра Таллассы
+				Tooltip: Нажмите P для защитного прилива
+			}
+
+			GephestSpark: {
+				DisplayName: Искра Гефеста
+				Tooltip: Нажмите P для магмового взрыва
+			}
+
+			EolSpark: {
+				DisplayName: Искра Эола
+				Tooltip: Нажмите P для бурного взрыва
+			}
+
+			SolariteCharm: {
+				DisplayName: Соляритовый Амулет
+				Tooltip: Даёт защиту, скорость и сопротивление
+			}
+
+			TidalCharm: {
+				DisplayName: Приливной Амулет
+				Tooltip: Даёт регенерацию, скорость и сопротивление
+			}
+
+			ForgeCharm: {
+				DisplayName: Кузнечный Амулет
+				Tooltip: Даёт защиту и сопротивление
+			}
+
+			SolariteHelmet: {
+				DisplayName: Соляритовый Шлем
+				Tooltip: Небесный головной убор
+				SetBonus: Аура Солярита даёт защиту, скорость и сопротивление
+			}
+
+			SolariteBreastplate: {
+				DisplayName: Соляритовый Нагрудник
+				Tooltip: Увеличивает ману и количество слотов миньонов
+			}
+
+			SolariteLeggings: {
+				DisplayName: Соляритовые Поножи
+				Tooltip: Увеличивает скорость движения
+			}
+
+			TitanHelmet: {
+				DisplayName: Шлем Титана
+				Tooltip: Головной убор из кузницы
+				SetBonus: Аура Титана даёт защиту, регенерацию и сопротивление
+			}
+
+			TitanBreastplate: {
+				DisplayName: Нагрудник Титана
+				Tooltip: Даёт сопротивление и регенерацию
+			}
+
+			TitanLeggings: {
+				DisplayName: Поножи Титана
+				Tooltip: Даёт скорость и защиту
+			}
+		}
+
+		Keybinds.GodSpark.DisplayName: Активировать Искру Бога
+
+		Buffs: {
+			ElementalMinionBuff: {
+				DisplayName: Штормовой Миньон
+				Description: Ваш штормовой миньон активен
+			}
+
+			SolariteFury: {
+				DisplayName: Ярость Солярита
+				Description: Защита, скорость и сопротивление увеличены
+			}
+
+			AquamariniteFlow: {
+				DisplayName: Поток Аквамаринита
+				Description: Регенерация, скорость и сопротивление увеличены
+			}
+
+			PyroclastHeat: {
+				DisplayName: Жар Пирокласта
+				Description: Защита и сопротивление увеличены
+			}
+
+			SolariteSetBonus: {
+				DisplayName: Бонус комплекта Солярита
+				Description: Полный комплект Солярита активен
+			}
+
+			TitanSetBonus: {
+				DisplayName: Бонус комплекта Титана
+				Description: Полный комплект Титана активен
+			}
+		}
+
+		Tiles: {
+			SkyMarble: {
+				DisplayName: Небесный Мрамор
+				// MapEntry: Sky Marble
+			}
+
+			SolariteOre: {
+				DisplayName: Руда Солярит
+				// MapEntry: Solarite Ore
+			}
+
+			AquamariniteOre: {
+				DisplayName: Руда Аквамаринит
+				// MapEntry: Aquamarinite Ore
+			}
+
+			PyroclastOre: {
+				DisplayName: Руда Пирокласт
+				// MapEntry: Pyroclast Ore
+			}
+
+			ForgeStone: {
+				DisplayName: Кованая порода
+				// MapEntry: Forge Stone
+			}
+
+			AurelionAltar: {
+				DisplayName: Алтарь Аурелиона
+				// MapEntry: Aurelion Altar
+			}
+
+			SylvanaAltar: {
+				DisplayName: Алтарь Сильваны
+				// MapEntry: Sylvana Altar
+			}
+
+			ThalassaAltar: {
+				DisplayName: Алтарь Таллассы
+				// MapEntry: Thalassa Altar
+			}
+
+			GephestAltar: {
+				DisplayName: Алтарь Гефеста
+				// MapEntry: Gephest Altar
+			}
+
+			EolAltar: {
+				DisplayName: Алтарь Эола
+				// MapEntry: Eol Altar
+			}
+		}
+
+		NPCs: {
+			SkyWisp.DisplayName: Небесный Висп
+			ReefCrab.DisplayName: Рифовый Краб
+			ForgeHound.DisplayName: Кузнечный Пёс
+			Aurelion.DisplayName: Аурелион, Вестник Первого Луча
+			Sylvana.DisplayName: Сильвана, Хранительница Первородных Корней
+			Thalassa.DisplayName: Таласса, Владычица Приливных Глубин
+			Gephest.DisplayName: Гефест, Титан Подземного Горна
+			Eol.DisplayName: Эол, Повелитель Бурь
+		}
+
+		Biomes: {
+			SkyHighlandsBiome: {
+				DisplayName: Парящее Нагорье
+				// TownNPCDialogueName: the Sky Highlands Biome
+			}
+
+			TitanForgeBiome: {
+				DisplayName: Кузница Титана
+				// TownNPCDialogueName: the Titan Forge Biome
+			}
+		}
+
+		Projectiles: {
+			ElementalBolt.DisplayName: Стихийный Снаряд
+			SolarArrow.DisplayName: Солнечная Стрела
+			SolarBullet.DisplayName: Солнечная Пуля
+			PyroBeam.DisplayName: Пирокластовый Луч
+			ThornWhip.DisplayName: Терновая Дуга
+			VerdantMinion.DisplayName: Штормовой Миньон
+		}
+	}
+}
