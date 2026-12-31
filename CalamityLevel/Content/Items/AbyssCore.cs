@@ -18,9 +18,9 @@ public class AbyssCore : ModItem
         Item.width = 30;
         Item.height = 30;
         Item.accessory = true;
-        Item.defense = 15;
+        Item.defense = 10;
         Item.value = Item.buyPrice(gold: 18);
-        Item.rare = ItemRarityID.Purple;
+        Item.rare = ItemRarityID.Pink;
     }
 
     public override void UpdateAccessory(Player player, bool hideVisual)
@@ -34,9 +34,10 @@ public class AbyssCore : ModItem
     public override void AddRecipes()
     {
         CreateRecipe()
-            .AddIngredient(ItemID.HallowedBar, 10)
-            .AddIngredient(ItemID.SoulofFlight, 15)
-            .AddTile(TileID.MythrilAnvil)
+            .AddIngredient(ItemID.HellstoneBar, 10)
+            .AddIngredient(ItemID.SoulofFlight, 10)
+            .AddIngredient(ItemID.SoulofFright, 10)
+            .AddTile(TileID.Hellforge)
             .Register();
     }
 }

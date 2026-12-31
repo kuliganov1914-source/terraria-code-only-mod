@@ -1,11 +1,10 @@
-using CalamityLevel.Content.NPCs;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace CalamityLevel.Content.Projectiles;
 
-public class AbyssSummonProjectile : ModProjectile
+public class PreHardSummonProjectile : ModProjectile
 {
     public override string Texture => $"Terraria/Images/Projectile_{ProjectileID.WoodenArrowFriendly}";
 
@@ -37,13 +36,14 @@ public class AbyssSummonProjectile : ModProjectile
             return;
         }
 
-        if (!NPC.AnyNPCs(ModContent.NPCType<AbyssWarden>()))
+        int bossType = (int)Projectile.ai[0];
+        if (bossType > 0 && !NPC.AnyNPCs(bossType))
         {
             int slot = NPC.NewNPC(
                 Projectile.GetSource_FromThis(),
                 (int)player.Center.X,
                 (int)player.Center.Y - 80,
-                ModContent.NPCType<AbyssWarden>());
+                bossType);
 
             if (Main.netMode == NetmodeID.Server && slot < Main.maxNPCs)
             {

@@ -15,7 +15,7 @@ public class AbyssBlade : ModItem
 
     public override void SetDefaults()
     {
-        Item.damage = 110;
+        Item.damage = 75;
         Item.DamageType = DamageClass.Melee;
         Item.crit = 12;
         Item.width = 40;
@@ -25,16 +25,17 @@ public class AbyssBlade : ModItem
         Item.useStyle = ItemUseStyleID.Swing;
         Item.knockBack = 7f;
         Item.value = Item.buyPrice(gold: 20);
-        Item.rare = ItemRarityID.Purple;
+        Item.rare = ItemRarityID.Pink;
         Item.UseSound = SoundID.Item1;
     }
 
     public override void AddRecipes()
     {
         CreateRecipe()
-            .AddIngredient(ItemID.HallowedBar, 12)
-            .AddIngredient(ItemID.SoulofNight, 15)
-            .AddTile(TileID.MythrilAnvil)
+            .AddIngredient(ItemID.HellstoneBar, 15)
+            .AddIngredient(ItemID.SoulofFright, 10)
+            .AddIngredient(ItemID.SoulofMight, 10)
+            .AddTile(TileID.Hellforge)
             .Register();
     }
 }
