@@ -30,6 +30,12 @@ namespace GodslayersLegacy.Content.Projectiles
             }
         }
 
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
+            for (int i = 0; i < 6; i++) {
+                Dust.NewDustPerfect(target.Center, DustID.Torch, Main.rand.NextVector2Circular(3f, 3f), 80, new Color(255, 180, 80), 0.8f);
+            }
+        }
+
         public override bool PreDraw(ref Color lightColor) {
             Texture2D texture = TextureAssets.Projectile[Type].Value;
             Vector2 origin = new Vector2(texture.Width, texture.Height) * 0.5f;

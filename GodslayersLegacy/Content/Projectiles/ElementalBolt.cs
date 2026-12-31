@@ -36,7 +36,7 @@ namespace GodslayersLegacy.Content.Projectiles
                 Projectile.rotation = Projectile.velocity.ToRotation();
             }
 
-            if (kind == 1) {
+            if (Projectile.hostile && kind == 1) {
                 Player target = FindTarget();
                 if (target != null) {
                     Vector2 desired = (target.Center - Projectile.Center).SafeNormalize(Projectile.velocity) * Projectile.velocity.Length();
@@ -68,6 +68,12 @@ namespace GodslayersLegacy.Content.Projectiles
             }
             Main.spriteBatch.Draw(texture, Projectile.Center - Main.screenPosition, source, Color.White, Projectile.rotation, origin, 1f, SpriteEffects.None, 0f);
             return false;
+        }
+
+        public override void OnKill(int timeLeft) {
+            for (int i = 0; i < 8; i++) {
+                Dust.NewDustPerfect(Projectile.Center, DustID.Torch, Projectile.velocity * -0.15f, 80, new Color(255, 180, 90), 0.8f);
+            }
         }
 
         private Player FindTarget() {

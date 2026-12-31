@@ -13,6 +13,8 @@ namespace GodslayersLegacy.Content.NPCs
     {
         protected abstract int Kind { get; }
 
+        private int Phase => NPC.life * 3 < NPC.lifeMax ? 2 : NPC.life * 2 < NPC.lifeMax ? 1 : 0;
+
         public override void SetStaticDefaults() {
             Main.npcFrameCount[Type] = 4;
             NPCID.Sets.MPAllowedEnemies[Type] = true;
@@ -37,23 +39,20 @@ namespace GodslayersLegacy.Content.NPCs
         }
 
         public override void FindFrame(int frameHeight) {
-            NPC.frameCounter++;
-            if (NPC.frameCounter >= 10) {
-                NPC.frameCounter = 0;
-                NPC.frame.Y += frameHeight;
-                if (NPC.frame.Y >= Main.npcFrameCount[Type] * frameHeight) {
-                    NPC.frame.Y = 0;
-                }
-            }
+            int state = (int)NPC.ai[1];
+            float timer = NPC.ai[0];
+            int frame = state == 0 ? 0 : timer < 30f ? 1 : timer < 70f ? 2 : 3;
+            NPC.frame.Y = frame * frameHeight;
         }
 
         public override void AI() {
             if (NPC.target < 0 || NPC.target >= Main.maxPlayers || !Main.player[NPC.target].active || Main.player[NPC.target].dead) {
                 NPC.TargetClosest();
             }
-            if (NPC.target < 0 || NPC.target >= Main.maxPlayers) {
+            if (NPC.target < 0 || NPC.target >= Main.maxPlayers || Main.netMode == NetmodeID.MultiplayerClient) {
                 return;
             }
+
             Player target = Main.player[NPC.target];
             if (!target.active || target.dead) {
                 return;
@@ -62,13 +61,11 @@ namespace GodslayersLegacy.Content.NPCs
             NPC.ai[0] += 1f;
             float timer = NPC.ai[0];
             int state = (int)NPC.ai[1];
-            if (Main.netMode == NetmodeID.MultiplayerClient) {
-                return;
-            }
+            int phase = Phase;
 
             if (state == 0) {
-                Orbit(target, timer);
-                if (timer >= 120f) {
+                Orbit(target, timer, phase);
+                if (timer >= 110f - phase * 15f) {
                     NPC.ai[1] = Main.rand.Next(1, 5);
                     NPC.ai[0] = 0f;
                     NPC.netUpdate = true;
@@ -77,53 +74,56 @@ namespace GodslayersLegacy.Content.NPCs
             }
 
             if (timer == 30f) {
-                FireAttack(state, target);
+                FireAttack(state, target, phase);
             }
-            if (timer >= 90f) {
+            if (timer == 55f && phase > 0) {
+                Radial(Kind, 4 + phase * 2);
+            }
+            if (timer >= (phase == 2 ? 70f : 95f)) {
                 NPC.ai[1] = 0f;
                 NPC.ai[0] = 0f;
                 NPC.netUpdate = true;
             }
         }
 
-        private void Orbit(Player target, float time) {
-            Vector2 orbit = target.Center + new Vector2((float)Math.Sin(time * 0.02f) * 140f, -90f + (float)Math.Cos(time * 0.025f) * 50f);
-            NPC.velocity = (orbit - NPC.Center) * 0.04f;
-            if (NPC.velocity.Length() > 9f) {
-                NPC.velocity = NPC.velocity.SafeNormalize(Vector2.Zero) * 9f;
+        private void Orbit(Player target, float time, int phase) {
+            Vector2 orbit = target.Center + new Vector2((float)Math.Sin(time * 0.02f) * (140f + phase * 20f), -90f + (float)Math.Cos(time * 0.025f) * 50f);
+            NPC.velocity = (orbit - NPC.Center) * (0.04f + phase * 0.008f);
+            if (NPC.velocity.Length() > 9f + phase * 2f) {
+                NPC.velocity = NPC.velocity.SafeNormalize(Vector2.Zero) * (9f + phase * 2f);
             }
         }
 
-        private void FireAttack(int attack, Player target) {
+        private void FireAttack(int attack, Player target, int phase) {
             switch (Kind) {
                 case 0:
-                    if (attack == 1) Fan(target, 0, 5);
-                    else if (attack == 2) Radial(0, 8);
-                    else if (attack == 3) Meteors(target, 0, 2);
+                    if (attack == 1) Fan(target, 0, 5 + phase * 2);
+                    else if (attack == 2) Radial(0, 8 + phase * 2);
+                    else if (attack == 3) Meteors(target, 0, 2 + phase);
                     else Dash(target, 0);
                     break;
                 case 1:
                     if (attack == 1) Spikes(target, 1);
-                    else if (attack == 2) Fan(target, 1, 6);
-                    else if (attack == 3) Radial(1, 10);
-                    else Spikes(target, 1);
+                    else if (attack == 2) Fan(target, 1, 6 + phase);
+                    else if (attack == 3) Radial(1, 8 + phase * 2);
+                    else Spiral(1, 8 + phase * 2);
                     break;
                 case 2:
-                    if (attack == 1) Radial(2, 10);
-                    else if (attack == 2) Fan(target, 2, 5);
+                    if (attack == 1) Radial(2, 10 + phase * 2);
+                    else if (attack == 2) Fan(target, 2, 5 + phase);
                     else if (attack == 3) Geysers(target, 2);
-                    else Radial(2, 12);
+                    else Spiral(2, 10 + phase * 2);
                     break;
                 case 3:
-                    if (attack == 1) Meteors(target, 3, 3);
-                    else if (attack == 2) Radial(3, 10);
-                    else if (attack == 3) Fan(target, 3, 5);
-                    else Meteors(target, 3, 4);
+                    if (attack == 1) Meteors(target, 3, 3 + phase);
+                    else if (attack == 2) Radial(3, 10 + phase * 2);
+                    else if (attack == 3) Fan(target, 3, 5 + phase);
+                    else Meteors(target, 3, 4 + phase);
                     break;
                 default:
                     if (attack == 1) Lightning(target, 4);
-                    else if (attack == 2) Radial(4, 12);
-                    else if (attack == 3) Fan(target, 4, 7);
+                    else if (attack == 2) Radial(4, 12 + phase * 2);
+                    else if (attack == 3) Fan(target, 4, 7 + phase);
                     else TeleportStrike(target);
                     break;
             }
@@ -140,6 +140,14 @@ namespace GodslayersLegacy.Content.NPCs
         private void Radial(int kind, int count) {
             for (int i = 0; i < count; i++) {
                 Vector2 velocity = Vector2.UnitX.RotatedBy(MathHelper.TwoPi * i / count) * 7f;
+                SpawnBolt(NPC.Center, velocity, kind, NPC.damage / 4);
+            }
+        }
+
+        private void Spiral(int kind, int count) {
+            float offset = NPC.ai[0] * 0.08f;
+            for (int i = 0; i < count; i++) {
+                Vector2 velocity = Vector2.UnitX.RotatedBy(offset + MathHelper.TwoPi * i / count) * 7f;
                 SpawnBolt(NPC.Center, velocity, kind, NPC.damage / 4);
             }
         }
@@ -199,15 +207,22 @@ namespace GodslayersLegacy.Content.NPCs
         }
 
         public override void ModifyNPCLoot(NPCLoot npcLoot) {
-            if (Kind == 1 || Kind == 2) {
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<AquamariniteBar>()));
-            }
-            else if (Kind == 3) {
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<PyroclastBar>()));
-            }
-            else {
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SolariteBar>()));
-            }
+            int essence = Kind switch {
+                0 => ModContent.ItemType<AurelionEssence>(),
+                1 => ModContent.ItemType<SylvanaEssence>(),
+                2 => ModContent.ItemType<ThalassaEssence>(),
+                3 => ModContent.ItemType<GephestEssence>(),
+                _ => ModContent.ItemType<EolEssence>()
+            };
+            int bar = Kind switch {
+                1 or 2 => ModContent.ItemType<AquamariniteBar>(),
+                3 => ModContent.ItemType<PyroclastBar>(),
+                _ => ModContent.ItemType<SolariteBar>()
+            };
+            npcLoot.Add(ItemDropRule.Common(essence));
+            npcLoot.Add(ItemDropRule.Common(essence));
+            npcLoot.Add(ItemDropRule.Common(essence));
+            npcLoot.Add(ItemDropRule.Common(bar));
         }
     }
 }

@@ -1,7 +1,6 @@
-using GodslayersLegacy.Content.Projectiles;
 using Terraria.ID;
-using WhipProjectile = GodslayersLegacy.Content.Projectiles.ThornWhip;
 using Terraria.ModLoader;
+using WhipProjectile = GodslayersLegacy.Content.Projectiles.ThornWhip;
 
 namespace GodslayersLegacy.Content.Items
 {
@@ -10,18 +9,11 @@ namespace GodslayersLegacy.Content.Items
         public override void SetDefaults() {
             Item.width = 64;
             Item.height = 64;
-            Item.damage = 30;
+            Item.DefaultToWhip(ModContent.ProjectileType<WhipProjectile>(), 30, 2f, 4);
             Item.DamageType = DamageClass.Summon;
-            Item.useTime = 25;
-            Item.useAnimation = 25;
-            Item.useStyle = ItemUseStyleID.Swing;
-            Item.noMelee = true;
-            Item.knockBack = 2f;
+            Item.channel = true;
             Item.value = Terraria.Item.buyPrice(gold: 8);
             Item.rare = ItemRarityID.Green;
-            Item.autoReuse = true;
-            Item.shoot = ModContent.ProjectileType<WhipProjectile>();
-            Item.shootSpeed = 1f;
         }
 
         public override void AddRecipes() {

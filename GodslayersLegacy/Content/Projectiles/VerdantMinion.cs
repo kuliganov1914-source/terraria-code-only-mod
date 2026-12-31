@@ -1,3 +1,4 @@
+using GodslayersLegacy.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -12,6 +13,10 @@ namespace GodslayersLegacy.Content.Projectiles
     {
         public override void SetStaticDefaults() {
             Main.projFrames[Type] = 2;
+            Main.projPet[Type] = true;
+            ProjectileID.Sets.MinionTargettingFeature[Type] = true;
+            ProjectileID.Sets.MinionSacrificable[Type] = true;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
         }
 
         public override void SetDefaults() {
@@ -22,23 +27,48 @@ namespace GodslayersLegacy.Content.Projectiles
             Projectile.hostile = false;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-            Projectile.timeLeft = 3600;
+            Projectile.timeLeft = 2;
             Projectile.penetrate = -1;
+            Projectile.minion = true;
+            Projectile.minionSlots = 1f;
             Projectile.DamageType = DamageClass.Summon;
         }
 
-        public override void PostAI() {
+        public override bool? CanCutTiles() => false;
+
+        public override bool MinionContactDamage() => true;
+
+        public override void AI() {
             Player owner = Main.player[Projectile.owner];
             if (!owner.active || owner.dead) {
+                owner.ClearBuff(ModContent.BuffType<ElementalMinionBuff>());
                 Projectile.Kill();
                 return;
             }
 
-            float time = (float)Main.GameUpdateCount * 0.03f + Projectile.identity;
-            Vector2 desired = owner.Center + new Vector2((float)Math.Cos(time), (float)Math.Sin(time)) * 62f;
-            Projectile.velocity = (desired - Projectile.Center) * 0.08f;
+            if (owner.HasBuff(ModContent.BuffType<ElementalMinionBuff>())) {
+                Projectile.timeLeft = 2;
+            }
+
+            Vector2 idle = owner.Center + new Vector2(-owner.direction * (36f + Projectile.minionPos * 32f), -52f);
+            if (owner.HasMinionAttackTargetNPC) {
+                NPC target = Main.npc[owner.MinionAttackTargetNPC];
+                if (target.active && !target.friendly && target.life > 0 && Vector2.Distance(target.Center, owner.Center) < 1200f) {
+                    idle = target.Center;
+                }
+            }
+
+            Vector2 offset = idle - Projectile.Center;
+            if (Main.myPlayer == owner.whoAmI && offset.Length() > 2000f) {
+                Projectile.Center = idle;
+                Projectile.velocity *= 0.1f;
+                Projectile.netUpdate = true;
+                offset = Vector2.Zero;
+            }
+
+            Projectile.velocity = Vector2.Lerp(Projectile.velocity, offset * 0.08f, 0.16f);
             Projectile.position += Projectile.velocity;
-            Projectile.rotation = time;
+            Projectile.rotation = Projectile.velocity.X * 0.03f;
             Projectile.frameCounter++;
             if (Projectile.frameCounter >= 12) {
                 Projectile.frameCounter = 0;

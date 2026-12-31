@@ -1,4 +1,7 @@
 using GodslayersLegacy.Content.Projectiles;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -24,6 +27,11 @@ namespace GodslayersLegacy.Content.Items
             Item.shoot = ModContent.ProjectileType<SolarArrow>();
             Item.shootSpeed = 10f;
             Item.useAmmo = AmmoID.Arrow;
+        }
+
+        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+            type = ModContent.ProjectileType<SolarArrow>();
+            return true;
         }
 
         public override void AddRecipes() {

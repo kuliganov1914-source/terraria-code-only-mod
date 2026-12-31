@@ -1,37 +1,27 @@
-# Pre-Hardmode rebuild checklist
+# Pre-Hardmode progression plan
 
-## Foundation
-- Clean mod shell and resource-loading rules.
-- Runtime-generated pixel textures created and disposed on the FNA main thread.
-- No unstable GPU ribbon renderer.
-
-## World and resources
+## Implemented foundation
+- Mod shell and resource loading for tModLoader 2026.10.3.1.
 - Sky Highlands and Titan Forge biomes.
-- Solarite, Aquamarinite and Pyroclast ore tiles, items and bars.
-- Pre-Hardmode world-generation passes and biome progression.
+- Solarite, Aquamarinite and Pyroclast ore tiles, items, bars, recipes and world-generation passes.
+- Sky Wisp, Reef Crab and Forge Hound with animation and elemental attacks.
+- Aurelion, Sylvana, Thalassa, Gephest and Eol with three health phases, state-based animation frames, distinct attack patterns and essence drops.
+- Boss summoning relics and placeable altars with right-click interaction and multiplayer spawn handling.
 
-## Mobs
-- Sky Wisp, Reef Crab and Forge Hound.
-- Distinct animation states, movement and elemental attacks.
-- Original code-generated sprite sheets.
+## Implemented equipment and progression
+- Tier 1 and Tier 2 weapons for melee, magic, ranged and summoner classes.
+- Functional whip AI and a minion with a buff, minion slot, targeting and owner cleanup.
+- Solarite and Titan armor sets with set bonuses.
+- Solarite, Tidal and Forge accessories.
+- Five God Sparks with a `P` keybind, cooldown, active effects and an inventory indicator.
+- English and Russian localization.
 
-## Bosses
-- Aurelion: dash, aimed fans and falling stars.
-- Sylvana: ground spikes, homing seeds and petal vortex.
-- Thalassa: tidal crescents, ricochet pearls and geysers.
-- Gephest: hammer shockwaves, magma meteors and arena heat.
-- Eol: teleport strikes, lightning columns and storm vortex.
-- State-based idle, windup, attack and recovery animation.
+## Validation completed
+- C# compilation against the target tModLoader assemblies.
+- Official tModLoader packaging.
+- Dedicated-server mod loading without mod errors.
 
-## Weapons
-- Melee combo with sprite trails.
-- Magic beam with a readable projectile shape.
-- Unique bow ammunition and a separate ranged gun.
-- Summoner whip and a functional minion staff.
-
-## Final validation
-- Compile with the target tModLoader version.
-- Test loading, world generation, spawning, attacks, drops, recipes and multiplayer synchronization.
-- Validate any shader pass separately before enabling it.
-
-Current status: a pre-Hardmode vertical slice exists in source. It includes biomes, ores, world generation, three mobs, five bosses, summon items and basic weapons/projectiles. Final art quality, true shaders, the full minion buff/slot system, multiplayer testing and in-game balancing remain open.
+## Next expansion
+- Hardmode biomes, bosses, weapons and progression.
+- Post-Moonlord content and final Pantheon encounter.
+- Final hand-pixeled art, validated GPU shader effects, gameplay balancing and multiplayer playtesting.

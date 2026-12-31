@@ -1,51 +1,350 @@
 Mods: {
-  GodslayersLegacy: {
-    Items: {
-      SolariteOreItem: { DisplayName: Solarite Ore, Tooltip: Celestial ore from Sky Highlands }
-      AquamariniteOreItem: { DisplayName: Aquamarinite Ore, Tooltip: Tidal ore from ocean depths }
-      PyroclastOreItem: { DisplayName: Pyroclast Ore, Tooltip: Volcanic ore from Titan Forge }
-      SolariteBar: { DisplayName: Solarite Bar, Tooltip: Refined celestial metal }
-      AquamariniteBar: { DisplayName: Aquamarinite Bar, Tooltip: Refined tidal metal }
-      PyroclastBar: { DisplayName: Pyroclast Bar, Tooltip: Refined volcanic metal }
-      AquaBlade: { DisplayName: Aqua Blade, Tooltip: A tidal melee arc with a sprite trail }
-      PyroWand: { DisplayName: Pyro Wand, Tooltip: Hurls a burning beam that consumes mana }
-      SolariteBow: { DisplayName: Solarite Bow, Tooltip: Fires unique solar bolts }
-      SolariteGun: { DisplayName: Solarite Gun, Tooltip: Rapid-fire elemental rounds }
-      ThornWhip: { DisplayName: Thorn Whip, Tooltip: A summoner whip with a thorn arc }
-      CycloneStaff: { DisplayName: Cyclone Staff, Tooltip: Summons a storm orbiting minion }
-      AurelionSummon: { DisplayName: Aurelion Summoning Relic }
-      SylvanaSummon: { DisplayName: Sylvana Summoning Relic }
-      ThalassaSummon: { DisplayName: Thalassa Summoning Relic }
-      GephestSummon: { DisplayName: Gephest Summoning Relic }
-      EolSummon: { DisplayName: Eol Summoning Relic }
-    }
-    Tiles: {
-      SkyMarble.DisplayName: Sky Marble
-      SolariteOre.DisplayName: Solarite Ore
-      AquamariniteOre.DisplayName: Aquamarinite Ore
-      PyroclastOre.DisplayName: Pyroclast Ore
-      ForgeStone.DisplayName: Forge Stone
-    }
-    NPCs: {
-      SkyWisp.DisplayName: Sky Wisp
-      ReefCrab.DisplayName: Reef Crab
-      ForgeHound.DisplayName: Forge Hound
-      Aurelion.DisplayName: Aurelion, Herald of the First Ray
-      Sylvana.DisplayName: Sylvana, Keeper of Primordial Roots
-      Thalassa.DisplayName: Thalassa, Mistress of Tidal Depths
-      Gephest.DisplayName: Gephest, Titan of the Underground Forge
-      Eol.DisplayName: Eol, Lord of Storms
-    }
-    Biomes: {
-      SkyHighlandsBiome.DisplayName: Sky Highlands
-      TitanForgeBiome.DisplayName: Titan Forge
-    }
-    Projectiles: {
-      ElementalBolt.DisplayName: Elemental Bolt
-      SolarArrow.DisplayName: Solar Arrow
-      PyroBeam.DisplayName: Pyro Beam
-      ThornWhip.DisplayName: Thorn Arc
-      VerdantMinion.DisplayName: Storm Minion
-    }
-  }
+	GodslayersLegacy: {
+		Items: {
+			SolariteOreItem: {
+				DisplayName: Solarite Ore
+				Tooltip: Celestial ore from Sky Highlands
+			}
+
+			AquamariniteOreItem: {
+				DisplayName: Aquamarinite Ore
+				Tooltip: Tidal ore from ocean depths
+			}
+
+			PyroclastOreItem: {
+				DisplayName: Pyroclast Ore
+				Tooltip: Volcanic ore from Titan Forge
+			}
+
+			SolariteBar: {
+				DisplayName: Solarite Bar
+				Tooltip: Refined celestial metal
+			}
+
+			AquamariniteBar: {
+				DisplayName: Aquamarinite Bar
+				Tooltip: Refined tidal metal
+			}
+
+			PyroclastBar: {
+				DisplayName: Pyroclast Bar
+				Tooltip: Refined volcanic metal
+			}
+
+			AquaBlade: {
+				DisplayName: Aqua Blade
+				Tooltip: A tidal melee arc with a sprite trail
+			}
+
+			PyroWand: {
+				DisplayName: Pyro Wand
+				Tooltip: Hurls a burning beam that consumes mana
+			}
+
+			SolariteBow: {
+				DisplayName: Solarite Bow
+				Tooltip: Fires unique solar arrows
+			}
+
+			SolariteGun: {
+				DisplayName: Solarite Gun
+				Tooltip: Fires piercing solar bullets
+			}
+
+			ThornWhip: {
+				DisplayName: Thorn Whip
+				Tooltip: A summoner whip that inflicts Venom
+			}
+
+			CycloneStaff: {
+				DisplayName: Cyclone Staff
+				Tooltip: Summons a storm minion that occupies one minion slot
+			}
+
+			SolarEdge: {
+				DisplayName: Solar Edge
+				Tooltip: Upgraded tidal melee combo
+			}
+
+			VerdantRod: {
+				DisplayName: Verdant Rod
+				Tooltip: Upgraded magic beam
+			}
+
+			TidalLongbow: {
+				DisplayName: Tidal Longbow
+				Tooltip: Upgraded solar arrows
+			}
+
+			StormScepter: {
+				DisplayName: Storm Scepter
+				Tooltip: Upgraded storm minion staff
+			}
+
+			AurelionSummon: {
+				DisplayName: Aurelion Summoning Relic
+				Tooltip: Summons Aurelion when used
+			}
+
+			SylvanaSummon: {
+				DisplayName: Sylvana Summoning Relic
+				Tooltip: Summons Sylvana when used
+			}
+
+			ThalassaSummon: {
+				DisplayName: Thalassa Summoning Relic
+				Tooltip: Summons Thalassa when used
+			}
+
+			GephestSummon: {
+				DisplayName: Gephest Summoning Relic
+				Tooltip: Summons Gephest when used
+			}
+
+			EolSummon: {
+				DisplayName: Eol Summoning Relic
+				Tooltip: Summons Eol when used
+			}
+
+			AurelionAltarItem: {
+				DisplayName: Aurelion Altar
+				Tooltip: Place and right-click to summon Aurelion
+			}
+
+			SylvanaAltarItem: {
+				DisplayName: Sylvana Altar
+				Tooltip: Place and right-click to summon Sylvana
+			}
+
+			ThalassaAltarItem: {
+				DisplayName: Thalassa Altar
+				Tooltip: Place and right-click to summon Thalassa
+			}
+
+			GephestAltarItem: {
+				DisplayName: Gephest Altar
+				Tooltip: Place and right-click to summon Gephest
+			}
+
+			EolAltarItem: {
+				DisplayName: Eol Altar
+				Tooltip: Place and right-click to summon Eol
+			}
+
+			AurelionEssence: {
+				DisplayName: Aurelion Essence
+				Tooltip: Proof of the first boss defeated
+			}
+
+			SylvanaEssence: {
+				DisplayName: Sylvana Essence
+				Tooltip: Proof of the root keeper defeated
+			}
+
+			ThalassaEssence: {
+				DisplayName: Thalassa Essence
+				Tooltip: Proof of the tidal ruler defeated
+			}
+
+			GephestEssence: {
+				DisplayName: Gephest Essence
+				Tooltip: Proof of the forge titan defeated
+			}
+
+			EolEssence: {
+				DisplayName: Eol Essence
+				Tooltip: Proof of the storm lord defeated
+			}
+
+			AurelionSpark: {
+				DisplayName: Aurelion Spark
+				Tooltip: Press P for a dash and brief invulnerability
+			}
+
+			SylvanaSpark: {
+				DisplayName: Sylvana Spark
+				Tooltip: Press P to heal and release thorns
+			}
+
+			ThalassaSpark: {
+				DisplayName: Thalassa Spark
+				Tooltip: Press P for a protective tidal burst
+			}
+
+			GephestSpark: {
+				DisplayName: Gephest Spark
+				Tooltip: Press P for a magma burst
+			}
+
+			EolSpark: {
+				DisplayName: Eol Spark
+				Tooltip: Press P for a storm burst
+			}
+
+			SolariteCharm: {
+				DisplayName: Solarite Charm
+				Tooltip: Grants defense, movement and endurance
+			}
+
+			TidalCharm: {
+				DisplayName: Tidal Charm
+				Tooltip: Grants regeneration, movement and endurance
+			}
+
+			ForgeCharm: {
+				DisplayName: Forge Charm
+				Tooltip: Grants defense and endurance
+			}
+
+			SolariteHelmet: {
+				DisplayName: Solarite Helmet
+				Tooltip: Celestial headgear
+				SetBonus: Solarite aura grants defense, movement and endurance
+			}
+
+			SolariteBreastplate: {
+				DisplayName: Solarite Breastplate
+				Tooltip: Increases mana and minion capacity
+			}
+
+			SolariteLeggings: {
+				DisplayName: Solarite Leggings
+				Tooltip: Increases movement speed
+			}
+
+			TitanHelmet: {
+				DisplayName: Titan Helmet
+				Tooltip: Forge-forged headgear
+				SetBonus: Titan aura grants defense, regeneration and endurance
+			}
+
+			TitanBreastplate: {
+				DisplayName: Titan Breastplate
+				Tooltip: Grants endurance and regeneration
+			}
+
+			TitanLeggings: {
+				DisplayName: Titan Leggings
+				Tooltip: Grants movement speed and defense
+			}
+		}
+
+		Keybinds.GodSpark.DisplayName: Activate God Spark
+
+		Buffs: {
+			ElementalMinionBuff: {
+				DisplayName: Storm Minion
+				Description: Your storm minion is active
+			}
+
+			SolariteFury: {
+				DisplayName: Solarite Fury
+				Description: Defense, movement and endurance increased
+			}
+
+			AquamariniteFlow: {
+				DisplayName: Aquamarinite Flow
+				Description: Regeneration, movement and endurance increased
+			}
+
+			PyroclastHeat: {
+				DisplayName: Pyroclast Heat
+				Description: Defense and endurance increased
+			}
+
+			SolariteSetBonus: {
+				DisplayName: Solarite Set Bonus
+				Description: The full Solarite set is active
+			}
+
+			TitanSetBonus: {
+				DisplayName: Titan Set Bonus
+				Description: The full Titan set is active
+			}
+		}
+
+		Tiles: {
+			SkyMarble: {
+				DisplayName: Sky Marble
+				MapEntry: Sky Marble
+			}
+
+			SolariteOre: {
+				DisplayName: Solarite Ore
+				MapEntry: Solarite Ore
+			}
+
+			AquamariniteOre: {
+				DisplayName: Aquamarinite Ore
+				MapEntry: Aquamarinite Ore
+			}
+
+			PyroclastOre: {
+				DisplayName: Pyroclast Ore
+				MapEntry: Pyroclast Ore
+			}
+
+			ForgeStone: {
+				DisplayName: Forge Stone
+				MapEntry: Forge Stone
+			}
+
+			AurelionAltar: {
+				DisplayName: Aurelion Altar
+				MapEntry: Aurelion Altar
+			}
+
+			SylvanaAltar: {
+				DisplayName: Sylvana Altar
+				MapEntry: Sylvana Altar
+			}
+
+			ThalassaAltar: {
+				DisplayName: Thalassa Altar
+				MapEntry: Thalassa Altar
+			}
+
+			GephestAltar: {
+				DisplayName: Gephest Altar
+				MapEntry: Gephest Altar
+			}
+
+			EolAltar: {
+				DisplayName: Eol Altar
+				MapEntry: Eol Altar
+			}
+		}
+
+		NPCs: {
+			SkyWisp.DisplayName: Sky Wisp
+			ReefCrab.DisplayName: Reef Crab
+			ForgeHound.DisplayName: Forge Hound
+			Aurelion.DisplayName: Aurelion, Herald of the First Ray
+			Sylvana.DisplayName: Sylvana, Keeper of Primordial Roots
+			Thalassa.DisplayName: Thalassa, Mistress of Tidal Depths
+			Gephest.DisplayName: Gephest, Titan of the Underground Forge
+			Eol.DisplayName: Eol, Lord of Storms
+		}
+
+		Biomes: {
+			SkyHighlandsBiome: {
+				DisplayName: Sky Highlands
+				TownNPCDialogueName: the Sky Highlands Biome
+			}
+
+			TitanForgeBiome: {
+				DisplayName: Titan Forge
+				TownNPCDialogueName: the Titan Forge Biome
+			}
+		}
+
+		Projectiles: {
+			ElementalBolt.DisplayName: Elemental Bolt
+			SolarArrow.DisplayName: Solar Arrow
+			SolarBullet.DisplayName: Solar Bullet
+			PyroBeam.DisplayName: Pyro Beam
+			ThornWhip.DisplayName: Thorn Arc
+			VerdantMinion.DisplayName: Storm Minion
+		}
+	}
 }

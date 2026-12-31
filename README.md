@@ -1,23 +1,25 @@
 # Godslayers Legacy
 
-Pre-Hardmode vertical slice.
+Pre-Hardmode content update for Terraria 1.4.4 and tModLoader 2026.10.3.1.
 
-## Current status
+## Included
 
-The clean rebuild now contains source for:
-
-- Sky Highlands and Titan Forge biomes.
-- Five tiles, three ore types, three bars, recipes and world generation.
+- Sky Highlands and Titan Forge biomes, five tiles, three ore types, bars, recipes and world generation.
 - Sky Wisp, Reef Crab and Forge Hound with animation and elemental attacks.
-- Aurelion, Sylvana, Thalassa, Gephest and Eol with a shared boss state machine and distinct attack patterns.
-- Boss summoning items and recipes.
-- Melee arc, magic beam, bow, gun, whip-like arc and an orbiting minion projectile.
+- Aurelion, Sylvana, Thalassa, Gephest and Eol with three health phases, state-based animation frames, distinct attack patterns and essence drops.
+- Boss summoning relics and five placeable altars with right-click summoning and multiplayer spawn handling.
+- Tier 1 and Tier 2 weapons for melee, magic, ranged and summoner classes.
+- Functional whip AI and a minion with a buff, minion slot, targeting and owner cleanup.
+- Solarite and Titan armor sets, three accessories and five God Sparks with a `P` keybind, cooldown and inventory indicator.
 - English and Russian localization.
-
-This is not the final full mod. Final pixel-art quality, true shader effects, the complete minion buff/slot system, multiplayer testing and in-game balancing remain open.
 
 ## Verification
 
-No Terraria/tModLoader compilation or in-game test has been performed in this sandbox. Build and test with tModLoader 1.4.4.
+- C# build against tModLoader 2026.10.3.1: passed with 0 errors and 0 warnings.
+- Official tModLoader mod packaging: passed.
+- Dedicated-server mod load: passed without mod errors.
+- Small-world generation and loopback server startup: passed without mod errors.
 
-See `PRE_HARDMODE_PLAN.md` for the remaining checklist.
+Hardmode and post-Moonlord content are not included yet. Final hand-pixeled art, true GPU shader effects, gameplay balancing and multiplayer playtesting remain separate validation work; the current visuals are generated sprite assets rather than a claim of Calamity-level hand-drawn art.
+
+See `PRE_HARDMODE_PLAN.md` for the progression roadmap.
