@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace GodslayersLegacy.Content.Items
+namespace GodslayersLegacy.Content.Items.Armor
 {
     [AutoloadEquip(EquipType.Head)]
     public class SolariteHelmet : ModItem
