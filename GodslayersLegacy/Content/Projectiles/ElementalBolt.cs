@@ -59,13 +59,14 @@ namespace GodslayersLegacy.Content.Projectiles
             int frameHeight = texture.Height / Main.projFrames[Type];
             Rectangle source = new Rectangle(0, Projectile.frame * frameHeight, texture.Width, frameHeight);
             Vector2 origin = new Vector2(texture.Width, frameHeight) * 0.5f;
-            for (int i = 3; i >= 1; i--) {
-                if (i < Projectile.oldPos.Length && Projectile.oldPos[i] != Vector2.Zero) {
-                    Color trail = new Color(255, 255, 255, 35 * (4 - i));
-                    Main.spriteBatch.Draw(texture, Projectile.oldPos[i] + new Vector2(Projectile.width, Projectile.height) * 0.5f - Main.screenPosition,
-                        source, trail, Projectile.oldRot[i], origin, 1f, SpriteEffects.None, 0f);
-                }
-            }
+            Color primary = Projectile.ai[0] switch {
+                1 => new Color(90, 220, 120),
+                2 => new Color(70, 200, 240),
+                3 => new Color(255, 100, 45),
+                4 => new Color(170, 120, 255),
+                _ => new Color(255, 205, 80)
+            };
+            PixelTrail.Draw(Projectile, primary, Color.White);
             Main.spriteBatch.Draw(texture, Projectile.Center - Main.screenPosition, source, Color.White, Projectile.rotation, origin, 1f, SpriteEffects.None, 0f);
             return false;
         }

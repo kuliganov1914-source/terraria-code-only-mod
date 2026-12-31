@@ -39,14 +39,10 @@ namespace GodslayersLegacy.Content.Projectiles
         public override bool PreDraw(ref Color lightColor) {
             Texture2D texture = TextureAssets.Projectile[Type].Value;
             Vector2 origin = new Vector2(texture.Width, texture.Height) * 0.5f;
-            for (int i = 3; i >= 1; i--) {
-                if (i < Projectile.oldPos.Length && Projectile.oldPos[i] != Vector2.Zero) {
-                    Main.spriteBatch.Draw(texture, Projectile.oldPos[i] + new Vector2(Projectile.width, Projectile.height) * 0.5f - Main.screenPosition,
-                        null, new Color(255, 120, 60, 45 * (4 - i)), Projectile.oldRot[i], origin, new Vector2(2.2f, 1f), SpriteEffects.None, 0f);
-                }
-            }
+            PixelTrail.Draw(Projectile, new Color(255, 90, 35), new Color(255, 235, 150));
+            PixelTrail.DrawBeam(Projectile, new Color(255, 70, 30), new Color(255, 245, 180));
             Main.spriteBatch.Draw(texture, Projectile.Center - Main.screenPosition, null, Color.White,
-                Projectile.rotation, origin, new Vector2(2.8f, 1.2f), SpriteEffects.None, 0f);
+                Projectile.rotation, origin, new Vector2(0.8f, 0.8f), SpriteEffects.None, 0f);
             return false;
         }
     }

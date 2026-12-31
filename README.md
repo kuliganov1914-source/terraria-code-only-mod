@@ -20,6 +20,8 @@ Pre-Hardmode content update for Terraria 1.4.4 and tModLoader 2026.10.3.1.
 - Dedicated-server mod load: passed without mod errors.
 - Small-world generation and loopback server startup: passed without mod errors.
 
-Hardmode and post-Moonlord content are not included yet. Final hand-pixeled art, true GPU shader effects, gameplay balancing and multiplayer playtesting remain separate validation work; the current visuals are generated sprite assets rather than a claim of Calamity-level hand-drawn art.
+Visual sources now use explicit pixel maps in `tools/pixel_art.py`; attack trails use discrete pixel particles in `PixelTrail.cs` rather than flat vector rays.
+
+Hardmode and post-Moonlord content are not included yet. Final artistic refinement, true GPU shader effects, gameplay balancing and multiplayer playtesting remain separate validation work; the current visuals are not a claim of Calamity-level hand-drawn art.
 
 See `PRE_HARDMODE_PLAN.md` for the progression roadmap.

@@ -5,8 +5,6 @@ namespace GodslayersLegacy.Content.Items
 {
     public class SolarEdge : AquaBlade
     {
-        public override string Texture => "GodslayersLegacy/Content/Items/AquaBlade";
-
         public override void SetDefaults() {
             base.SetDefaults();
             Item.damage = 55;
@@ -23,8 +21,6 @@ namespace GodslayersLegacy.Content.Items
 
     public class VerdantRod : PyroWand
     {
-        public override string Texture => "GodslayersLegacy/Content/Items/PyroWand";
-
         public override void SetDefaults() {
             base.SetDefaults();
             Item.damage = 42;
@@ -42,8 +38,6 @@ namespace GodslayersLegacy.Content.Items
 
     public class TidalLongbow : SolariteBow
     {
-        public override string Texture => "GodslayersLegacy/Content/Items/SolariteBow";
-
         public override void SetDefaults() {
             base.SetDefaults();
             Item.damage = 45;
@@ -60,8 +54,6 @@ namespace GodslayersLegacy.Content.Items
 
     public class StormScepter : CycloneStaff
     {
-        public override string Texture => "GodslayersLegacy/Content/Items/CycloneStaff";
-
         public override void SetDefaults() {
             base.SetDefaults();
             Item.damage = 38;
