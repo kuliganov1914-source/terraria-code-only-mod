@@ -1,0 +1,3 @@
+author = kuliganov1914-source
+displayName = Calamity Level
+version = 1.0.0
