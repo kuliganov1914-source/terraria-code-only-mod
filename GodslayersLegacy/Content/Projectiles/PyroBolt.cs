@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -6,9 +7,13 @@ namespace GodslayersLegacy.Content.Projectiles
 {
     public class PyroBolt : ModProjectile
     {
+        public override void SetStaticDefaults() {
+            Main.projFrames[Type] = 4;
+        }
+
         public override void SetDefaults() {
-            Projectile.width = 18;
-            Projectile.height = 18;
+            Projectile.width = 20;
+            Projectile.height = 20;
             Projectile.aiStyle = ProjAIStyleID.Arrow;
             AIType = ProjectileID.Bullet;
             Projectile.friendly = true;
@@ -19,6 +24,22 @@ namespace GodslayersLegacy.Content.Projectiles
             Projectile.tileCollide = true;
             Projectile.ignoreWater = true;
             Projectile.light = 0.6f;
+        }
+
+        public override void PostAI() {
+            if (Projectile.velocity.LengthSquared() > 0.001f) {
+                Projectile.rotation = Projectile.velocity.ToRotation();
+            }
+
+            Projectile.frameCounter++;
+            if (Projectile.frameCounter >= 5) {
+                Projectile.frameCounter = 0;
+                Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Type];
+            }
+        }
+
+        public override bool PreDraw(ref Color lightColor) {
+            return PixelProjectileRenderer.Draw(this, Color.White);
         }
 
         public override void OnKill(int timeLeft) {

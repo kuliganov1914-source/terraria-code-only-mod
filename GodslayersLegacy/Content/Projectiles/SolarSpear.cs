@@ -1,3 +1,5 @@
+using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -6,9 +8,13 @@ namespace GodslayersLegacy.Content.Projectiles
 {
     public class SolarSpear : ModProjectile
     {
+        public override void SetStaticDefaults() {
+            Main.projFrames[Type] = 4;
+        }
+
         public override void SetDefaults() {
-            Projectile.width = 32;
-            Projectile.height = 32;
+            Projectile.width = 24;
+            Projectile.height = 24;
             Projectile.aiStyle = ProjAIStyleID.Arrow;
             AIType = ProjectileID.Bullet;
             Projectile.hostile = true;
@@ -17,8 +23,32 @@ namespace GodslayersLegacy.Content.Projectiles
             Projectile.ignoreWater = true;
             Projectile.timeLeft = 240;
             Projectile.penetrate = 1;
-            Projectile.light = 0.8f;
+            Projectile.light = 0.65f;
             Projectile.DamageType = DamageClass.Default;
+        }
+
+        public override void PostAI() {
+            if (Projectile.velocity.LengthSquared() > 0.001f) {
+                Projectile.rotation = Projectile.velocity.ToRotation();
+            }
+
+            if (Projectile.localAI[0] == 1f) {
+                float sway = (float)Math.Sin(Projectile.timeLeft * 0.09f) * 0.018f;
+                Projectile.velocity = Projectile.velocity.RotatedBy(sway);
+            }
+            else if (Projectile.localAI[0] == 2f) {
+                Projectile.velocity.Y += 0.12f;
+            }
+
+            Projectile.frameCounter++;
+            if (Projectile.frameCounter >= 5) {
+                Projectile.frameCounter = 0;
+                Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Type];
+            }
+        }
+
+        public override bool PreDraw(ref Color lightColor) {
+            return PixelProjectileRenderer.Draw(this, Color.White);
         }
 
         public override void OnKill(int timeLeft) {
