@@ -11,7 +11,7 @@ namespace GodslayersLegacy.Content.Items
             Item.width = 64;
             Item.height = 64;
             Item.damage = 30;
-            Item.DamageType = DamageClass.Summoner;
+            Item.DamageType = DamageClass.Summon;
             Item.useTime = 25;
             Item.useAnimation = 25;
             Item.useStyle = ItemUseStyleID.Swing;

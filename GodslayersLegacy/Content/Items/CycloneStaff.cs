@@ -12,7 +12,7 @@ namespace GodslayersLegacy.Content.Items
             Item.width = 64;
             Item.height = 64;
             Item.damage = 22;
-            Item.DamageType = DamageClass.Summoner;
+            Item.DamageType = DamageClass.Summon;
             Item.useTime = 36;
             Item.useAnimation = 36;
             Item.useStyle = ItemUseStyleID.Shoot;
@@ -22,7 +22,7 @@ namespace GodslayersLegacy.Content.Items
             Item.rare = ItemRarityID.Green;
         }
 
-        public override bool UseItem(Player player) {
+        public override bool? UseItem(Player player) {
             int minionType = ModContent.ProjectileType<VerdantMinion>();
             for (int i = 0; i < Main.maxProjectiles; i++) {
                 if (Main.projectile[i].active && Main.projectile[i].type == minionType && Main.projectile[i].owner == player.whoAmI) {

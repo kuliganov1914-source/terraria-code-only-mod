@@ -24,7 +24,7 @@ namespace GodslayersLegacy.Content.Projectiles
             Projectile.ignoreWater = true;
             Projectile.timeLeft = 3600;
             Projectile.penetrate = -1;
-            Projectile.DamageType = DamageClass.Summoner;
+            Projectile.DamageType = DamageClass.Summon;
         }
 
         public override void PostAI() {

@@ -31,7 +31,7 @@ namespace GodslayersLegacy.Content.Items
                 .Register();
         }
 
-        public override bool UseItem(Player player) {
+        public override bool? UseItem(Player player) {
             if (Main.netMode == NetmodeID.MultiplayerClient) {
                 return true;
             }

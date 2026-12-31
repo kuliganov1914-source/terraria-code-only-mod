@@ -1,4 +1,5 @@
 using GodslayersLegacy.Content.Projectiles;
+using WhipProjectile = GodslayersLegacy.Content.Projectiles.ThornWhip;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -22,9 +23,9 @@ namespace GodslayersLegacy.Content.Items
             Item.crit = 5;
         }
 
-        public override bool UseItem(Player player) {
+        public override bool? UseItem(Player player) {
             int projectile = Projectile.NewProjectile(player.GetSource_FromThis(), player.Center + new Microsoft.Xna.Framework.Vector2(player.direction * 30f, 0f),
-                Microsoft.Xna.Framework.Vector2.Zero, ModContent.ProjectileType<ThornWhip>(), Item.damage, Item.knockBack, player.whoAmI);
+                Microsoft.Xna.Framework.Vector2.Zero, ModContent.ProjectileType<WhipProjectile>(), Item.damage, Item.knockBack, player.whoAmI);
             Main.projectile[projectile].DamageType = DamageClass.Melee;
             return true;
         }
