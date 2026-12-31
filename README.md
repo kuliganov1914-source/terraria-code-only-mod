@@ -1,22 +1,23 @@
 # Godslayers Legacy
 
-Clean pre-Hardmode rebuild foundation.
+Pre-Hardmode vertical slice.
 
 ## Current status
 
-The previous content has been removed from the working tree. The repository currently contains only the mod shell, project metadata and rebuild plan. Gameplay content has not yet been recreated.
+The clean rebuild now contains source for:
 
-## Rebuild stages
+- Sky Highlands and Titan Forge biomes.
+- Five tiles, three ore types, three bars, recipes and world generation.
+- Sky Wisp, Reef Crab and Forge Hound with animation and elemental attacks.
+- Aurelion, Sylvana, Thalassa, Gephest and Eol with a shared boss state machine and distinct attack patterns.
+- Boss summoning items and recipes.
+- Melee arc, magic beam, bow, gun, whip-like arc and an orbiting minion projectile.
+- English and Russian localization.
 
-1. Runtime pixel-art and resource pipeline.
-2. Pre-Hardmode biomes, ores and world generation.
-3. Animated mobs with distinct attacks.
-4. Five pre-Hardmode bosses with state-based animation and abilities.
-5. Unique melee, magic, ranged and summoner weapons, including a whip and minion.
-6. Validated shader/VFX pass and in-game playtesting.
-
-See `PRE_HARDMODE_PLAN.md` for the content checklist.
+This is not the final full mod. Final pixel-art quality, true shader effects, the complete minion buff/slot system, multiplayer testing and in-game balancing remain open.
 
 ## Verification
 
-No Terraria/tModLoader compilation or in-game test has been performed in this sandbox. Build and test with tModLoader 1.4.4 after each content stage.
+No Terraria/tModLoader compilation or in-game test has been performed in this sandbox. Build and test with tModLoader 1.4.4.
+
+See `PRE_HARDMODE_PLAN.md` for the remaining checklist.

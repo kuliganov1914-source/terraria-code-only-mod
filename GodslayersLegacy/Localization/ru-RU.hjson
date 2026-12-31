@@ -1,0 +1,51 @@
+Mods: {
+  GodslayersLegacy: {
+    Items: {
+      SolariteOreItem: { DisplayName: Руда Солярит, Tooltip: Небесная руда из Парящего Нагорья }
+      AquamariniteOreItem: { DisplayName: Руда Аквамаринит, Tooltip: Приливная руда с океанских глубин }
+      PyroclastOreItem: { DisplayName: Руда Пирокласт, Tooltip: Вулканическая руда из Кузницы Титана }
+      SolariteBar: { DisplayName: Слиток Солярит, Tooltip: Переплавленный небесный металл }
+      AquamariniteBar: { DisplayName: Слиток Аквамаринит, Tooltip: Переплавленный приливный металл }
+      PyroclastBar: { DisplayName: Слиток Пирокласт, Tooltip: Переплавленный вулканический металл }
+      AquaBlade: { DisplayName: Аква-Клинок, Tooltip: Приливный замах со спрайтовым шлейфом }
+      PyroWand: { DisplayName: Пирокластовый Посох, Tooltip: Метает горящий луч и тратит ману }
+      SolariteBow: { DisplayName: Соляритовый Лук, Tooltip: Стреляет уникальными солнечными снарядами }
+      SolariteGun: { DisplayName: Соляритовая Пушка, Tooltip: Быстрые elemental-пули }
+      ThornWhip: { DisplayName: Терновый Хлыст, Tooltip: Хлыст призывателя с терновой дугой }
+      CycloneStaff: { DisplayName: Посох Циклона, Tooltip: Призывает вращающегося вокруг вас миниона }
+      AurelionSummon: { DisplayName: Реликвия вызова Аурелиона }
+      SylvanaSummon: { DisplayName: Реликвия вызова Сильваны }
+      ThalassaSummon: { DisplayName: Реликвия вызова Таллассы }
+      GephestSummon: { DisplayName: Реликвия вызова Гефеста }
+      EolSummon: { DisplayName: Реликвия вызова Эола }
+    }
+    Tiles: {
+      SkyMarble.DisplayName: Небесный Мрамор
+      SolariteOre.DisplayName: Руда Солярит
+      AquamariniteOre.DisplayName: Руда Аквамаринит
+      PyroclastOre.DisplayName: Руда Пирокласт
+      ForgeStone.DisplayName: Кованая порода
+    }
+    NPCs: {
+      SkyWisp.DisplayName: Небесный Висп
+      ReefCrab.DisplayName: Рифовый Краб
+      ForgeHound.DisplayName: Кузнечный Пёс
+      Aurelion.DisplayName: Аурелион, Вестник Первого Луча
+      Sylvana.DisplayName: Сильвана, Хранительница Первородных Корней
+      Thalassa.DisplayName: Таласса, Владычица Приливных Глубин
+      Gephest.DisplayName: Гефест, Титан Подземного Горна
+      Eol.DisplayName: Эол, Повелитель Бурь
+    }
+    Biomes: {
+      SkyHighlandsBiome.DisplayName: Парящее Нагорье
+      TitanForgeBiome.DisplayName: Кузница Титана
+    }
+    Projectiles: {
+      ElementalBolt.DisplayName: Стихийный Снаряд
+      SolarArrow.DisplayName: Солнечная Стрела
+      PyroBeam.DisplayName: Пирокластовый Луч
+      ThornWhip.DisplayName: Терновая Дуга
+      VerdantMinion.DisplayName: Штормовой Миньон
+    }
+  }
+}

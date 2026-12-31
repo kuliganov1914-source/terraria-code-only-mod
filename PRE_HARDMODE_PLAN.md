@@ -34,4 +34,4 @@
 - Test loading, world generation, spawning, attacks, drops, recipes and multiplayer synchronization.
 - Validate any shader pass separately before enabling it.
 
-Current status: mod shell only; gameplay content remains to be implemented stage by stage.
+Current status: a pre-Hardmode vertical slice exists in source. It includes biomes, ores, world generation, three mobs, five bosses, summon items and basic weapons/projectiles. Final art quality, true shaders, the full minion buff/slot system, multiplayer testing and in-game balancing remain open.
